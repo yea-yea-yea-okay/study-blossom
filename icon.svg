@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="70" y1="40" x2="450" y2="486" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff9fc"/>
+      <stop offset=".54" stop-color="#ffe3ef"/>
+      <stop offset="1" stop-color="#bdeedb"/>
+    </linearGradient>
+    <linearGradient id="petal" x1="109" y1="82" x2="395" y2="363" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ff8fbc"/>
+      <stop offset="1" stop-color="#c73474"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#8f4666" flood-opacity=".22"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="118" fill="url(#bg)"/>
+  <circle cx="410" cy="98" r="34" fill="#fff" opacity=".58"/>
+  <circle cx="94" cy="388" r="52" fill="#fff" opacity=".52"/>
+  <g filter="url(#soft)">
+    <path d="M256 276c57 70 137 77 176 36 39-40 22-115-68-130 43-80 3-143-51-143-33 0-57 29-57 71 0-42-24-71-57-71-54 0-94 63-51 143-90 15-107 90-68 130 39 41 119 34 176-36Z" fill="url(#petal)"/>
+    <circle cx="256" cy="232" r="51" fill="#ffc966"/>
+    <circle cx="238" cy="221" r="8" fill="#7d3a5b" opacity=".82"/>
+    <circle cx="274" cy="221" r="8" fill="#7d3a5b" opacity=".82"/>
+    <path d="M239 249c13 12 28 12 41 0" fill="none" stroke="#7d3a5b" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <path d="M197 372c34 33 73 49 117 48" fill="none" stroke="#53b98e" stroke-width="29" stroke-linecap="round"/>
+  <path d="M156 354c35-10 57-1 70 27-36 10-59 1-70-27Z" fill="#88d3b0"/>
+  <path d="M326 402c22-29 48-37 79-22-22 29-49 36-79 22Z" fill="#74c2d0"/>
+</svg>

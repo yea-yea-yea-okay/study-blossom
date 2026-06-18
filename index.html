@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7a7c4" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Study Blossom" />
+    <title>Study Blossom</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="styles.css?v=9" />
+  </head>
+  <body data-theme="sakura">
+    <svg class="icon-sprite" aria-hidden="true">
+      <symbol id="icon-flower" viewBox="0 0 24 24">
+        <path d="M12 13.6c2.4 3 5.8 3.2 7.5 1.5 1.6-1.7.9-4.9-2.9-5.5 1.8-3.4.1-6.1-2.2-6.1-1.4 0-2.4 1.2-2.4 3 0-1.8-1-3-2.4-3-2.3 0-4 2.7-2.2 6.1-3.8.6-4.5 3.8-2.9 5.5 1.7 1.7 5.1 1.5 7.5-1.5Z" />
+        <circle cx="12" cy="11.4" r="2.1" />
+      </symbol>
+      <symbol id="icon-home" viewBox="0 0 24 24">
+        <path d="M4 11.2 12 4l8 7.2V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-8.8Z" />
+      </symbol>
+      <symbol id="icon-calendar" viewBox="0 0 24 24">
+        <path d="M7 3v3M17 3v3M4 9h16M6 5h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" />
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path d="m5 12.8 4.1 4.1L19 7" />
+      </symbol>
+      <symbol id="icon-notes" viewBox="0 0 24 24">
+        <path d="M7 3h8l4 4v14H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" />
+        <path d="M15 3v5h5M8 12h8M8 16h6" />
+      </symbol>
+      <symbol id="icon-bell" viewBox="0 0 24 24">
+        <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z" />
+        <path d="M10 21h4" />
+      </symbol>
+      <symbol id="icon-timer" viewBox="0 0 24 24">
+        <circle cx="12" cy="13" r="8" />
+        <path d="M12 13V8M9 2h6M15.5 5l1.5-1.5" />
+      </symbol>
+      <symbol id="icon-star" viewBox="0 0 24 24">
+        <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z" />
+      </symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14" />
+      </symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m16.5 16.5 4 4" />
+      </symbol>
+      <symbol id="icon-play" viewBox="0 0 24 24">
+        <path d="M8 5v14l11-7-11-7Z" />
+      </symbol>
+      <symbol id="icon-pause" viewBox="0 0 24 24">
+        <path d="M8 5v14M16 5v14" />
+      </symbol>
+      <symbol id="icon-refresh" viewBox="0 0 24 24">
+        <path d="M21 12a9 9 0 1 1-2.6-6.4" />
+        <path d="M21 4v6h-6" />
+      </symbol>
+      <symbol id="icon-image" viewBox="0 0 24 24">
+        <path d="M5 5h14v14H5z" />
+        <circle cx="9" cy="9" r="1.6" />
+        <path d="m6.5 17 4.3-4.4 3 3 2-2.1L19 17" />
+      </symbol>
+      <symbol id="icon-share" viewBox="0 0 24 24">
+        <circle cx="18" cy="5" r="3" />
+        <circle cx="6" cy="12" r="3" />
+        <circle cx="18" cy="19" r="3" />
+        <path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2" />
+      </symbol>
+      <symbol id="icon-trash" viewBox="0 0 24 24">
+        <path d="M4 7h16M9 7V5h6v2M8 10v8M12 10v8M16 10v8M6 7l1 14h10l1-14" />
+      </symbol>
+      <symbol id="icon-spark" viewBox="0 0 24 24">
+        <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z" />
+        <path d="M18 15l.9 2.4 2.1.8-2.1.8-.9 2.4-.9-2.4-2.1-.8 2.1-.8.9-2.4Z" />
+      </symbol>
+    </svg>
+
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Primary">
+        <div class="brand-row">
+          <div class="brand-mark"><svg><use href="#icon-flower"></use></svg></div>
+          <div>
+            <p class="eyebrow">Student studio</p>
+            <h1 id="brandTitle">Study Blossom</h1>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          <button class="nav-item is-active" data-view="today" type="button"><svg><use href="#icon-home"></use></svg><span>Today</span></button>
+          <button class="nav-item" data-view="calendar" type="button"><svg><use href="#icon-calendar"></use></svg><span>Calendar</span></button>
+          <button class="nav-item" data-view="planner" type="button"><svg><use href="#icon-check"></use></svg><span>Planner</span></button>
+          <button class="nav-item" data-view="notes" type="button"><svg><use href="#icon-notes"></use></svg><span>Notes</span></button>
+          <button class="nav-item" data-view="study" type="button"><svg><use href="#icon-star"></use></svg><span>Study Lab</span></button>
+          <button class="nav-item" data-view="focus" type="button"><svg><use href="#icon-timer"></use></svg><span>Focus</span></button>
+          <button class="nav-item" data-view="pet" type="button"><svg><use href="#icon-flower"></use></svg><span>Pet Room</span></button>
+          <button class="nav-item" data-view="rewards" type="button"><svg><use href="#icon-share"></use></svg><span>Rewards</span></button>
+          <button class="nav-item" data-view="profile" type="button"><svg><use href="#icon-star"></use></svg><span>Profile</span></button>
+        </nav>
+
+        <div class="side-pet">
+          <div class="mini-pet" aria-hidden="true">
+            <span></span>
+          </div>
+          <div>
+            <strong id="sidePetName">Mochi</strong>
+            <p id="sidePetMood">Ready to study</p>
+          </div>
+        </div>
+      </aside>
+
+      <main class="app-main">
+        <header class="topbar">
+          <div>
+            <p class="mobile-brand-title" id="mobileBrandTitle">Study Blossom</p>
+            <p class="eyebrow" id="todayDate">Today</p>
+            <h2 id="viewTitle">A cozy study day</h2>
+          </div>
+          <label class="search-box">
+            <svg><use href="#icon-search"></use></svg>
+            <input id="globalSearch" type="search" placeholder="Search tasks, notes, subjects" />
+          </label>
+          <div class="motivation-pill" id="motivationPill">One task at a time.</div>
+          <div class="top-stats">
+            <div class="stat-pill">
+              <span>Streak</span>
+              <strong id="topStreak">0d</strong>
+            </div>
+            <div class="stat-pill">
+              <span>XP</span>
+              <strong id="topXp">0</strong>
+            </div>
+            <div class="stat-pill">
+              <span>Petals</span>
+              <strong id="topPetals">0</strong>
+            </div>
+          </div>
+        </header>
+
+        <section class="view is-active" id="today-view" data-title="A cozy study day">
+          <div class="dashboard-grid">
+            <section class="panel motivation-panel">
+              <div>
+                <p class="eyebrow">Motivation</p>
+                <h3 id="dailyMotivation">Future you will thank you.</h3>
+              </div>
+              <button class="secondary-action" id="dailyGiftBtn" type="button"><svg><use href="#icon-star"></use></svg><span>Daily gift</span></button>
+            </section>
+
+            <section class="panel currency-panel">
+              <div class="currency-stack" id="currencyStack"></div>
+            </section>
+
+            <section class="panel pet-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Study companion</p>
+                  <h3 id="petGreeting">Mochi is cheering for you</h3>
+                </div>
+                <select id="petSelect" aria-label="Choose study companion">
+                  <option value="cat">Cat</option>
+                  <option value="bunny">Bunny</option>
+                  <option value="panda">Panda</option>
+                  <option value="axolotl">Axolotl</option>
+                  <option value="fox">Fox</option>
+                  <option value="plant">Plant</option>
+                </select>
+              </div>
+              <label class="pet-name-field">
+                <span>Pet name</span>
+                <input id="petNameInput" type="text" maxlength="18" placeholder="Mochi" />
+              </label>
+              <div class="pet-stage">
+                <div class="pet-portrait" id="petPortrait" aria-hidden="true"></div>
+                <div class="pet-meter">
+                  <span>Care</span>
+                  <div class="meter"><i id="petCareBar"></i></div>
+                  <strong id="petCareText">0%</strong>
+                  <span id="petStageText">Baby stage</span>
+                </div>
+              </div>
+              <button class="primary-action" id="logStudyBtn" type="button"><svg><use href="#icon-star"></use></svg><span>Log study session</span></button>
+            </section>
+
+            <section class="panel today-list">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Daily planner</p>
+                  <h3>Today's tasks</h3>
+                </div>
+                <button class="icon-button" data-view-shortcut="planner" type="button" aria-label="Open planner"><svg><use href="#icon-plus"></use></svg></button>
+              </div>
+              <div class="progress-row">
+                <div>
+                  <span id="todayProgressLabel">0 of 0 complete</span>
+                  <strong id="todayProgressPercent">0%</strong>
+                </div>
+                <div class="meter"><i id="todayProgressBar"></i></div>
+              </div>
+              <div class="task-stack" id="todayTasks"></div>
+            </section>
+
+            <section class="panel schedule-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Schedule</p>
+                  <h3>Next up</h3>
+                </div>
+              </div>
+              <div class="timeline" id="todayTimeline"></div>
+            </section>
+
+            <section class="panel widget-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Widgets</p>
+                  <h3>Home screen previews</h3>
+                </div>
+              </div>
+              <div class="widget-grid" id="widgetGrid"></div>
+            </section>
+
+            <section class="panel share-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Share card</p>
+                  <h3 id="shareTitle">Study streak</h3>
+                </div>
+                <button class="icon-button" id="copyShareBtn" type="button" aria-label="Copy share text"><svg><use href="#icon-share"></use></svg></button>
+              </div>
+              <div class="share-card" id="shareCard">
+                <span id="shareBrand">Study Blossom</span>
+                <strong id="shareNumber">0 day streak</strong>
+                <p id="shareCopy">Tiny wins, pretty progress.</p>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="calendar-view" data-title="Calendar garden">
+          <div class="calendar-layout">
+            <section class="panel calendar-panel">
+              <div class="panel-heading">
+                <button class="icon-button" id="prevMonthBtn" type="button" aria-label="Previous month"><span aria-hidden="true">&lt;</span></button>
+                <div>
+                  <p class="eyebrow">Monthly view</p>
+                  <h3 id="calendarTitle">Month</h3>
+                </div>
+                <button class="icon-button" id="nextMonthBtn" type="button" aria-label="Next month"><span aria-hidden="true">&gt;</span></button>
+              </div>
+              <div class="weekday-row" aria-hidden="true">
+                <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+              </div>
+              <div class="calendar-grid" id="calendarGrid"></div>
+            </section>
+            <aside class="calendar-side">
+              <section class="panel">
+                <div class="panel-heading">
+                  <div>
+                    <p class="eyebrow">Week</p>
+                    <h3>Study rhythm</h3>
+                  </div>
+                </div>
+                <div class="week-strip" id="weekStrip"></div>
+              </section>
+              <section class="panel">
+                <div class="panel-heading">
+                  <div>
+                    <p class="eyebrow">Assignments</p>
+                    <h3>Unfinished</h3>
+                  </div>
+                </div>
+                <div class="task-stack compact" id="calendarBacklog"></div>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="planner-view" data-title="Planner board">
+          <div class="planner-layout">
+            <section class="panel planner-form-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">New task</p>
+                  <h3>Plan the next win</h3>
+                </div>
+              </div>
+              <form class="task-form" id="taskForm">
+                <label>
+                  <span>Task</span>
+                  <input name="title" type="text" placeholder="Finish algebra practice" required />
+                </label>
+                <label>
+                  <span>Subject</span>
+                  <select name="subject">
+                    <option>Math</option>
+                    <option>Science</option>
+                    <option>English</option>
+                    <option>History</option>
+                    <option>Art</option>
+                    <option>Life</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Due</span>
+                  <input name="dueDate" type="date" required />
+                </label>
+                <label>
+                  <span>Priority</span>
+                  <select name="priority">
+                    <option value="high">High</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="low">Low</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Repeat</span>
+                  <select name="recurring">
+                    <option value="none">None</option>
+                    <option value="daily">Daily</option>
+                    <option value="weekly">Weekly</option>
+                  </select>
+                </label>
+                <button class="primary-action" type="submit"><svg><use href="#icon-plus"></use></svg><span>Add task</span></button>
+              </form>
+            </section>
+
+            <section class="planner-columns" id="plannerColumns"></section>
+          </div>
+        </section>
+
+        <section class="view" id="notes-view" data-title="Cute notes">
+          <div class="notes-layout">
+            <aside class="panel note-sidebar">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Folders</p>
+                  <h3>Notebook</h3>
+                </div>
+                <button class="icon-button" id="newNoteBtn" type="button" aria-label="New note"><svg><use href="#icon-plus"></use></svg></button>
+              </div>
+              <div class="note-list" id="noteList"></div>
+            </aside>
+
+            <section class="panel note-editor-panel">
+              <div class="note-toolbar">
+                <input id="noteTitleInput" type="text" aria-label="Note title" placeholder="Note title" />
+                <select id="noteTemplateSelect" aria-label="Template">
+                  <option value="">Template</option>
+                  <option value="lecture">Lecture</option>
+                  <option value="study">Study guide</option>
+                  <option value="journal">Planner spread</option>
+                </select>
+                <button class="tool-button" data-format="bold" type="button" aria-label="Bold"><strong>B</strong></button>
+                <button class="tool-button" data-format="italic" type="button" aria-label="Italic"><em>I</em></button>
+                <button class="tool-button" data-format="insertUnorderedList" type="button" aria-label="Bulleted list">List</button>
+                <button class="tool-button swatch" data-highlight="#fff0a8" type="button" aria-label="Yellow highlighter"></button>
+                <button class="tool-button swatch mint" data-highlight="#c8f7df" type="button" aria-label="Mint highlighter"></button>
+                <button class="tool-button sticker-button" data-sticker="Bloom" type="button">Bloom</button>
+                <button class="tool-button sticker-button" data-sticker="Focus" type="button">Focus</button>
+                <label class="tool-button file-tool" aria-label="Insert image">
+                  <svg><use href="#icon-image"></use></svg>
+                  <input id="noteImageInput" type="file" accept="image/*" />
+                </label>
+              </div>
+              <div class="note-editor" id="noteEditor" contenteditable="true" spellcheck="true"></div>
+              <div class="doodle-row">
+                <canvas id="doodlePad" width="560" height="180" aria-label="Handwriting pad"></canvas>
+                <div class="doodle-actions">
+                  <button class="secondary-action" id="clearDoodleBtn" type="button"><svg><use href="#icon-refresh"></use></svg><span>Clear</span></button>
+                  <button class="primary-action" id="insertDoodleBtn" type="button"><svg><use href="#icon-plus"></use></svg><span>Insert</span></button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="focus-view" data-title="Focus and reminders">
+          <div class="focus-layout">
+            <section class="panel timer-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Pomodoro</p>
+                  <h3>Study timer</h3>
+                </div>
+                <select id="timerMode" aria-label="Timer mode">
+                  <option value="25">25 min</option>
+                  <option value="45">45 min</option>
+                  <option value="15">15 min</option>
+                </select>
+              </div>
+              <div class="timer-face" id="timerFace">25:00</div>
+              <div class="timer-controls">
+                <button class="primary-action" id="timerToggleBtn" type="button"><svg><use href="#icon-play"></use></svg><span>Start</span></button>
+                <button class="secondary-action" id="timerResetBtn" type="button"><svg><use href="#icon-refresh"></use></svg><span>Reset</span></button>
+              </div>
+              <label class="toggle-row">
+                <input id="deepFocusToggle" type="checkbox" />
+                <span>Deep focus mode</span>
+              </label>
+              <div class="focus-stats" id="focusStats"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Smart reminders</p>
+                  <h3>Alerts</h3>
+                </div>
+              </div>
+              <div class="reminder-stack" id="smartReminders"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Custom</p>
+                  <h3>Notification list</h3>
+                </div>
+              </div>
+              <form class="reminder-form" id="reminderForm">
+                <input name="title" type="text" placeholder="Bring lab notebook" required />
+                <input name="date" type="date" required />
+                <input name="time" type="time" value="08:00" required />
+                <button class="primary-action" type="submit"><svg><use href="#icon-plus"></use></svg><span>Add</span></button>
+              </form>
+              <div class="reminder-stack" id="customReminders"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="study-view" data-title="Study lab">
+          <div class="study-layout">
+            <section class="panel flashcard-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Flashcards</p>
+                  <h3>Spaced review</h3>
+                </div>
+                <button class="icon-button" id="reviewFlashcardBtn" type="button" aria-label="Review flashcard"><svg><use href="#icon-refresh"></use></svg></button>
+              </div>
+              <form class="mini-form" id="flashcardForm">
+                <input name="front" type="text" placeholder="Term or question" required />
+                <input name="back" type="text" placeholder="Answer" required />
+                <button class="primary-action" type="submit"><svg><use href="#icon-plus"></use></svg><span>Add</span></button>
+              </form>
+              <div class="flashcard-stage" id="flashcardStage"></div>
+              <div class="segmented-row">
+                <button class="secondary-action" id="knowCardBtn" type="button">Know it</button>
+                <button class="secondary-action" id="missCardBtn" type="button">Review again</button>
+              </div>
+            </section>
+
+            <section class="panel quiz-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Practice quiz</p>
+                  <h3>Mixed modes</h3>
+                </div>
+                <button class="icon-button" id="nextQuizBtn" type="button" aria-label="Next question"><svg><use href="#icon-refresh"></use></svg></button>
+              </div>
+              <div id="quizBox" class="quiz-box"></div>
+            </section>
+
+            <section class="panel guide-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Study guides</p>
+                  <h3>Subject summaries</h3>
+                </div>
+                <button class="icon-button" id="generateGuideBtn" type="button" aria-label="Generate study guide"><svg><use href="#icon-star"></use></svg></button>
+              </div>
+              <div class="guide-list" id="guideList"></div>
+            </section>
+
+            <section class="panel grade-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Grade calculator</p>
+                  <h3>Prediction</h3>
+                </div>
+              </div>
+              <form class="mini-form grade-form" id="gradeForm">
+                <input name="name" type="text" placeholder="Assignment" required />
+                <input name="score" type="number" min="0" max="100" placeholder="Score" required />
+                <input name="weight" type="number" min="1" max="100" placeholder="Weight" required />
+                <button class="primary-action" type="submit"><svg><use href="#icon-plus"></use></svg><span>Add</span></button>
+              </form>
+              <div class="grade-summary" id="gradeSummary"></div>
+              <div class="grade-bars" id="gradeBars"></div>
+            </section>
+
+            <section class="panel ai-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Study assistant</p>
+                  <h3>Guided study studio</h3>
+                </div>
+                <span class="premium-badge">Premium ready</span>
+              </div>
+              <textarea id="aiInput" rows="5" placeholder="Paste notes, chapters, or a test date"></textarea>
+              <div class="ai-actions">
+                <button class="secondary-action" data-ai="summary" type="button">Summarize</button>
+                <button class="secondary-action" data-ai="cards" type="button">Flashcards</button>
+                <button class="secondary-action" data-ai="quiz" type="button">Quiz</button>
+                <button class="secondary-action" data-ai="plan" type="button">Study plan</button>
+              </div>
+              <div class="ai-output" id="aiOutput"></div>
+            </section>
+
+            <section class="panel scanner-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Homework scanner</p>
+                  <h3>Review before saving</h3>
+                </div>
+                <span class="premium-badge">Review first</span>
+              </div>
+              <div class="import-actions">
+                <label class="secondary-action file-action">
+                  <svg><use href="#icon-image"></use></svg>
+                  <span>Photo</span>
+                  <input id="scannerImageInput" type="file" accept="image/*" />
+                </label>
+                <label class="secondary-action file-action">
+                  <svg><use href="#icon-notes"></use></svg>
+                  <span>PDF</span>
+                  <input id="scannerPdfInput" type="file" accept="application/pdf" />
+                </label>
+              </div>
+              <div class="scan-review" id="scannerReview"></div>
+              <button class="primary-action" id="saveScanBtn" type="button"><svg><use href="#icon-check"></use></svg><span>Save detected task</span></button>
+            </section>
+
+            <section class="panel syllabus-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Syllabus importer</p>
+                  <h3>Semester parser</h3>
+                </div>
+              </div>
+              <textarea id="syllabusInput" rows="6" placeholder="Paste assignment schedule, syllabus dates, or project milestones"></textarea>
+              <div class="import-actions">
+                <button class="secondary-action" id="parseSyllabusBtn" type="button">Detect dates</button>
+                <button class="primary-action" id="saveSyllabusBtn" type="button"><svg><use href="#icon-plus"></use></svg><span>Add entries</span></button>
+              </div>
+              <div class="scan-review" id="syllabusReview"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="pet-view" data-title="Pet room">
+          <div class="pet-room-layout">
+            <section class="panel pet-room-hero">
+              <div class="pet-room-scene" id="petRoomScene">
+                <div class="pet-portrait large" id="roomPetPortrait" aria-hidden="true"></div>
+              </div>
+              <div class="pet-room-info">
+                <p class="eyebrow">Companion</p>
+                <h3 id="roomPetTitle">Mochi</h3>
+                <div class="need-grid" id="petNeedsGrid"></div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Customize</p>
+                  <h3>Outfit and room</h3>
+                </div>
+              </div>
+              <div class="customizer-grid" id="petCustomizer"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Daily gifts</p>
+                  <h3>Care rewards</h3>
+                </div>
+              </div>
+              <div class="gift-track" id="giftTrack"></div>
+            </section>
+
+            <section class="panel room-builder-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Study room</p>
+                  <h3>Decor builder</h3>
+                </div>
+              </div>
+              <div class="room-toolbar" id="roomToolbar"></div>
+              <div class="room-board" id="roomBoard"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="rewards-view" data-title="Rewards hub">
+          <div class="rewards-layout">
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Achievements</p>
+                  <h3>Unlock board</h3>
+                </div>
+              </div>
+              <div class="achievement-grid wide" id="rewardsAchievementGrid"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Weekly challenges</p>
+                  <h3>Retention loop</h3>
+                </div>
+              </div>
+              <div class="challenge-list" id="challengeList"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Sticker library</p>
+                  <h3>Place anywhere</h3>
+                </div>
+              </div>
+              <div class="sticker-grid" id="stickerGrid"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Seasonal event</p>
+                  <h3 id="seasonTitle">Spring Blossom</h3>
+                </div>
+              </div>
+              <div class="event-card" id="eventCard"></div>
+            </section>
+
+            <section class="panel marketplace-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Theme marketplace</p>
+                  <h3>Trending designs</h3>
+                </div>
+                <button class="secondary-action" id="publishThemeBtn" type="button">Publish</button>
+              </div>
+              <div class="marketplace-grid" id="marketplaceGrid"></div>
+            </section>
+
+            <section class="panel social-card-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Share cards</p>
+                  <h3>Growth loops</h3>
+                </div>
+                <select id="shareFormatSelect" aria-label="Share format">
+                  <option value="story">Instagram Story</option>
+                  <option value="tiktok">TikTok</option>
+                  <option value="snap">Snapchat</option>
+                  <option value="image">Image file</option>
+                </select>
+              </div>
+              <div class="share-studio" id="shareStudio"></div>
+              <button class="primary-action" id="downloadShareBtn" type="button"><svg><use href="#icon-share"></use></svg><span>Export card</span></button>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="profile-view" data-title="Profile garden">
+          <div class="profile-layout">
+            <section class="panel profile-card">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Level <span id="profileLevel">1</span></p>
+                  <h3 id="profileName">Blossom Scholar</h3>
+                </div>
+                <div class="profile-badge"><svg><use href="#icon-star"></use></svg></div>
+              </div>
+              <div class="level-track">
+                <div class="meter"><i id="levelProgressBar"></i></div>
+                <span id="levelProgressText">0 XP to next level</span>
+              </div>
+              <div class="achievement-grid" id="achievementGrid"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Brand</p>
+                  <h3>Rebrand kit</h3>
+                </div>
+              </div>
+              <select id="brandSelect" class="wide-select" aria-label="App name">
+                <option>Study Blossom</option>
+                <option>Study Sprout</option>
+                <option>Cozy Notes</option>
+                <option>Petal Planner</option>
+                <option>Study Garden</option>
+                <option>Study Kitty</option>
+                <option>Cherry Planner</option>
+                <option>Bloom</option>
+              </select>
+            </section>
+
+            <section class="panel theme-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Aesthetic themes</p>
+                  <h3>Pick a mood</h3>
+                </div>
+              </div>
+              <div class="theme-grid" id="themeGrid"></div>
+            </section>
+
+            <section class="panel custom-theme-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Theme creator</p>
+                  <h3>HEX studio</h3>
+                </div>
+              </div>
+              <form class="theme-form" id="themeForm">
+                <input name="name" type="text" placeholder="Strawberry Milk" required />
+                <label><span>Primary</span><input name="primary" type="color" value="#ffcfe1" /></label>
+                <label><span>Secondary</span><input name="secondary" type="color" value="#aee6ff" /></label>
+                <label><span>Accent</span><input name="accent" type="color" value="#cde7be" /></label>
+                <label><span>Background</span><input name="background" type="color" value="#fff8fb" /></label>
+                <label><span>Text</span><input name="text" type="color" value="#2f2732" /></label>
+                <button class="primary-action" type="submit"><svg><use href="#icon-plus"></use></svg><span>Save theme</span></button>
+              </form>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">App icon</p>
+                  <h3>Launch look</h3>
+                </div>
+              </div>
+              <div class="icon-picker" id="iconPicker"></div>
+            </section>
+
+            <section class="panel settings-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Delight settings</p>
+                  <h3>Feedback</h3>
+                </div>
+              </div>
+              <div class="settings-list">
+                <label class="toggle-row"><input id="soundToggle" type="checkbox" /><span>Completion sound</span></label>
+                <label class="toggle-row"><input id="hapticToggle" type="checkbox" /><span>Haptic feedback</span></label>
+                <label class="toggle-row"><input id="syncToggle" type="checkbox" /><span>Cloud sync</span></label>
+                <label class="toggle-row"><input id="motionToggle" type="checkbox" /><span>Reduced motion</span></label>
+                <label class="toggle-row"><input id="contrastToggle" type="checkbox" /><span>High contrast</span></label>
+                <label class="toggle-row"><input id="dyslexiaToggle" type="checkbox" /><span>Dyslexia-friendly font</span></label>
+                <label class="range-row"><span>Text size</span><input id="textSizeRange" type="range" min="90" max="125" value="100" /></label>
+              </div>
+            </section>
+
+            <section class="panel plan-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Monetization</p>
+                  <h3>Plans</h3>
+                </div>
+              </div>
+              <div class="plans">
+                <article class="plan">
+                  <strong>Free</strong>
+                  <span>Calendar, planner, notes, reminders, 3 themes</span>
+                </article>
+                <article class="plan premium">
+                  <strong>Premium $4.99</strong>
+                  <span>AI helper, flashcards, widgets, rare companions, groups</span>
+                </article>
+              </div>
+            </section>
+
+            <section class="panel roadmap-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Next launches</p>
+                  <h3>Growth features</h3>
+                </div>
+              </div>
+              <div class="roadmap-grid">
+                <span>AI study helper</span>
+                <span>Flashcards</span>
+                <span>Social share packs</span>
+                <span>Friend groups</span>
+                <span>Rare skins</span>
+              </div>
+            </section>
+
+            <section class="panel launch-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Launch readiness</p>
+                  <h3>Systems</h3>
+                </div>
+                <span class="sync-pill" id="syncStatus">Synced</span>
+              </div>
+              <div class="launch-grid" id="launchChecklist"></div>
+            </section>
+
+            <section class="panel analytics-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Developer dashboard</p>
+                  <h3>Product health</h3>
+                </div>
+              </div>
+              <div class="analytics-grid" id="analyticsDashboard"></div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <section class="onboarding-modal" id="onboardingModal" aria-modal="true" role="dialog" aria-labelledby="onboardingTitle">
+      <div class="onboarding-card">
+        <p class="eyebrow" id="onboardingStepLabel">Step 1 of 6</p>
+        <h2 id="onboardingTitle">Welcome to Study Blossom</h2>
+        <div class="onboarding-step" id="onboardingStep"></div>
+        <div class="onboarding-actions">
+          <button class="secondary-action" id="skipOnboardingBtn" type="button">Later</button>
+          <button class="secondary-action" id="backOnboardingBtn" type="button">Back</button>
+          <button class="primary-action" id="finishOnboardingBtn" type="button"><svg><use href="#icon-flower"></use></svg><span>Next</span></button>
+        </div>
+      </div>
+    </section>
+
+    <div class="effects-layer" id="effectsLayer" aria-hidden="true"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js?v=9"></script>
+  </body>
+</html>
